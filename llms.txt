@@ -1,0 +1,38 @@
+# Robolution 000
+
+> Robolution 000 is an electro-classical album and companion art book by Onchainfinity. In the fiction of the work, an AI archivist remembers humanity through nine papers on computing. Each paper gives rise to one piece of music.
+
+En français, les neuf morceaux de Robolution 000 suivent la chronologie des textes qui les ont inspirés. Le site est multilingue. Le livre imprimé paraît uniquement en anglais.
+
+## Album and book
+
+- [Official album site in English](https://onchainfinity.art/robolution/?lang=en)
+- [Site officiel en français](https://onchainfinity.art/robolution/?lang=fr)
+- [Track artwork and audio player](https://onchainfinity.art/robolution/#tracks)
+- [Printed art book](https://onchainfinity.art/robolution/#object)
+
+## Tracks and source papers
+
+The years below date the source publications. Track numbers follow the album sequence from 00 to 08.
+
+- 00 · Sketch of the Analytical Engine — [Sketch of the Analytical Engine Invented by Charles Babbage](https://www.gutenberg.org/ebooks/75107), Luigi Federico Menabrea, translated and annotated by Ada Lovelace (1843).
+- 01 · All-or-None Cathedral — [A Logical Calculus of the Ideas Immanent in Nervous Activity](https://doi.org/10.1007/BF02478259), Warren S. McCulloch and Walter Pitts (1943).
+- 02 · Entropy Overture — [A Mathematical Theory of Communication](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x), Claude E. Shannon (1948).
+- 03 · Imitation Game — [Computing Machinery and Intelligence](https://doi.org/10.1093/mind/LIX.236.433), Alan M. Turing (1950).
+- 04 · The Perceptron Dream — [The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain](https://doi.org/10.1037/h0042519), Frank Rosenblatt (1958).
+- 05 · Grid in Motion — [A Relational Model of Data for Large Shared Data Banks](https://doi.org/10.1145/362384.362685), Edgar F. Codd (1970).
+- 06 · Protocol Pulse — [A Protocol for Packet Network Intercommunication](https://doi.org/10.1109/TCOM.1974.1092259), Vinton G. Cerf and Robert E. Kahn (1974).
+- 07 · Packets in the Ether — [Ethernet: Distributed Packet Switching for Local Computer Networks](https://www.cl.cam.ac.uk/teaching/0708/DigiCommI/metcalfe1976ethernet.pdf), Robert M. Metcalfe and David R. Boggs (1976).
+- 08 · Trapdoor Symphony — [A Method for Obtaining Digital Signatures and Public-Key Cryptosystems](https://doi.org/10.1145/359340.359342), Ronald L. Rivest, Adi Shamir and Leonard M. Adleman (1978).
+
+## Listen to the album
+
+- [LANDR — all listening platforms](https://release.landr.com/991048816534)
+- [Spotify](https://open.spotify.com/album/3RAwkJVe3ySIF8QWiFH72n)
+- [Apple Music](https://music.apple.com/ch/album/robolution-000/6804467913)
+- [YouTube Music](https://music.youtube.com/playlist?list=OLAK5uy_nZElj4Zh-eFSWcwrYI_1jTCZkpe8WG2bA)
+- [Amazon Music](https://music.amazon.com/albums/B0HG829P65)
+
+## Official music video
+
+- [Entropy Overture on YouTube](https://youtu.be/4CbViQHohZI) is the film for track 02, inspired by Shannon's 1948 paper.

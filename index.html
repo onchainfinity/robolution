@@ -9,6 +9,7 @@
       content="Robolution 000 is an electro-classical post-human archive assembled by Onchainfinity from the papers that dreamed the machine."
     >
     <link rel="stylesheet" href="styles.css?v=multilingual-3">
+    <link rel="stylesheet" href="analytics/audience.v1.css">
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -254,7 +255,7 @@
             <strong>YouTube Music</strong>
             <span class="listening-action">Open album <span aria-hidden="true">↗</span></span>
           </a>
-          <a class="listening-link" href="https://music.amazon.com/albums/B0HG829P65" target="_blank" rel="noreferrer" data-reveal>
+          <a class="listening-link" href="https://music.amazon.com/albums/B0HG829P65" target="_blank" rel="noreferrer" data-audience-amazon-music data-reveal>
             <span class="listening-code">04 / STREAM</span>
             <strong>Amazon Music</strong>
             <span class="listening-action">Open album <span aria-hidden="true">↗</span></span>
@@ -443,9 +444,12 @@
     <footer class="footer">
       <p>Assembled by Onchainfinity. Published by Aeternum Promptum, 2026.</p>
       <p>Robolution 000 / Pre-Synthetic Sentience Era / English Edition</p>
+      <div data-analytics-notice></div>
     </footer>
 
-    <script src="i18n.js?v=multilingual-6"></script>
-    <script src="script.js?v=audio-player-3"></script>
+    <script defer src="i18n.js?v=multilingual-6"></script>
+    <script defer src="analytics/copy.v1.js"></script>
+    <script defer src="analytics/audience.v1.js?v=1.0.1" data-project="robolution" data-mode="opt-in"></script>
+    <script defer src="script.js?v=audio-player-4"></script>
   </body>
 </html>

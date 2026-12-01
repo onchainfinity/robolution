@@ -28,8 +28,16 @@ window.addEventListener("scroll", () => {
 
 const audioPlayer = new Audio();
 audioPlayer.preload = "metadata";
+const audience = window.OnchainfinityAnalytics;
+const trackMeasurement = audience?.attachMedia(audioPlayer);
 const trackButtons = [...document.querySelectorAll(".track-play")];
 let activeButton = null;
+
+// The shared module v1.0.1 handles amazon.fr but does not recognize music.amazon.com.
+document.querySelector("[data-audience-amazon-music]")?.addEventListener("click", (event) => {
+  if (event.defaultPrevented || event.currentTarget.hostname !== "music.amazon.com") return;
+  audience?.track("outbound_click", { work_id: "robolution", interaction_target: "amazon" });
+});
 
 function showPlayingState(button, isPlaying) {
   const language = window.ROBO_I18N?.language || "en";
@@ -67,6 +75,10 @@ for (const button of trackButtons) {
       audioPlayer.src = button.dataset.audio;
       activeButton = button;
     }
+
+    // Use the stable asset slug rather than the display title.
+    const mediaId = new URL(source).pathname.split("/").pop().replace(/^\d{2}-|\.mp3$/g, "");
+    trackMeasurement?.arm({ work_id: "robolution", media_id: mediaId, media_kind: "track" });
 
     try {
       await audioPlayer.play();

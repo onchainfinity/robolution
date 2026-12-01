@@ -27,6 +27,19 @@ npm run test:e2e
 
 The same suite runs automatically on every push to `main` and on pull requests through GitHub Actions.
 
+## Shared audience measurement
+
+GitHub Pages serves the versioned Onchainfinity audience module (v1.0.1) from
+`analytics/`. Update the three shared files and `analytics/SHA256SUMS` together.
+Check the local copy with `shasum -a 256 -c analytics/SHA256SUMS`. When updating
+the module, check whether it now handles Amazon Music directly and remove the
+local click handler if so.
+
+Visitors can enable or disable audience measurement in the footer. The module
+uses opt-in, honors browser privacy signals and collects only on the production
+Robolution path. The end-to-end tests intercept Google requests and do not
+send test data to the shared stream.
+
 ## GitHub Pages
 
 This folder is the source of the standalone `robolution` project site.

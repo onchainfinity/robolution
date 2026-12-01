@@ -47,18 +47,14 @@ test("defaults to no collection and translates the notice in all eight languages
   await expect(page.locator('script[src*="googletagmanager.com"]')).toHaveCount(0);
 });
 
-test("opts in by keyboard, sends one initial and translated page view, and honors persistent refusal", async ({ page, context, baseURL }) => {
+test("measures by default, records a language change and honors a keyboard opt-out across reloads", async ({ page, context, baseURL }) => {
   const requests = await mirrorProduction(context, baseURL);
   await page.goto(`${production}?lang=zh-CN&private=discard#listen`);
+  await expect.poll(() => requests.slice()).toEqual([googleTag]);
+  expect(await events(page)).toMatchObject([{ name: "page_view", site_language: "zh" }]);
   await page.locator(`${notice} summary`).press("Enter");
   const toggle = page.getByRole("checkbox");
-  await expect(toggle).not.toBeChecked();
-  expect(requests).toEqual([]);
-  expect(await events(page)).toEqual([]);
-
-  const tag = page.waitForRequest(googleTag);
-  await toggle.press("Space");
-  await tag;
+  await expect(toggle).toBeChecked();
   await page.locator("#language-select").selectOption("fr");
   await expect.poll(async () => (await events(page)).map(event => event.site_language)).toEqual(["zh", "fr"]);
   await page.evaluate(() => {
@@ -94,6 +90,11 @@ test("opts in by keyboard, sends one initial and translated page view, and honor
   expect(await events(page)).toEqual([]);
   expect(requests).toEqual([googleTag]);
   expect(await page.evaluate(() => localStorage.getItem("ocf-audience-v1"))).toBe("denied");
+  await page.locator(`${notice} summary`).press("Enter");
+  await expect(toggle).not.toBeChecked();
+  await toggle.press("Space");
+  await expect.poll(() => requests.slice()).toEqual([googleTag, googleTag]);
+  expect(await events(page)).toMatchObject([{ name: "page_view" }]);
 });
 
 for (const signal of ["doNotTrack", "globalPrivacyControl", "conflict", "internal"]) {
@@ -161,7 +162,7 @@ test("counts playing and continuous coverage, excluding errors, seeks and duplic
   });
   await page.goto(production);
   await page.locator(`${notice} summary`).click();
-  await page.getByRole("checkbox").check();
+  await expect(page.getByRole("checkbox")).toBeChecked();
   const media = async () => (await events(page)).filter(event => event.name.startsWith("media_"));
   const buttons = page.locator(".track-play");
   const signal = (name, properties = {}) => page.evaluate(({ name, properties }) => {

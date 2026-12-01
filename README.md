@@ -35,9 +35,10 @@ Check the local copy with `shasum -a 256 -c analytics/SHA256SUMS`. When updating
 the module, check whether it now handles Amazon Music directly and remove the
 local click handler if so.
 
-Visitors can enable or disable audience measurement in the footer. The module
-uses opt-in, honors browser privacy signals and collects only on the production
-Robolution path. The end-to-end tests intercept Google requests and do not
+Audience measurement uses opt-out on the production Robolution path. Visitors
+can turn measurement off or back on in the footer. A saved refusal, Do Not Track,
+Global Privacy Control or an internal visit disables collection.
+The end-to-end tests intercept Google requests and do not
 send test data to the shared stream.
 
 ## GitHub Pages
